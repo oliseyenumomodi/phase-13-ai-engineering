@@ -1,16 +1,33 @@
-# AI-Powered Customer Support Assistant — Starter
+# AI-Powered Customer Support Assistant
 
-This is the clean learner starting point for Phase 13.
+A fictional AI Engineering capstone.
 
-## Goal
+## Features
+- versioned FAQ knowledge base;
+- deterministic local retrieval;
+- grounded answers with source IDs;
+- sensitive-data and payment escalation;
+- fictional order-status tool;
+- provider interface;
+- deterministic mock provider;
+- optional OpenAI Responses API provider;
+- optional scikit-learn intent classifier;
+- FastAPI service;
+- evaluation JSONL and evaluator;
+- AI system card and red-team cases.
 
-Build the **AI-Powered Customer Support Assistant** while following the module-based tags and capstone milestones.
+## Tests
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
 
-## Required evidence
+## Local deterministic service
+Install dependencies and run:
+```bash
+ASSISTANT_PROVIDER=mock uvicorn support_assistant.api:app --reload
+```
 
-- implementation;
-- tests or validation;
-- setup guide;
-- architecture or workflow notes;
-- known limitations;
-- final case study.
+## OpenAI provider
+Set `OPENAI_API_KEY`, set `OPENAI_MODEL` to an evaluated approved model, set `ASSISTANT_PROVIDER=openai`, then rerun the evaluation suite before use.
+
+All customers, orders, policies and support conversations are fictional.

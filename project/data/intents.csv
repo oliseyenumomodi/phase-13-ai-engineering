@@ -1,0 +1,13 @@
+text,intent
+How long will my package take,delivery
+When should my order arrive,delivery
+I want to send this item back,return
+Can I return an unused product,return
+Please cancel my order,cancellation
+Can this order be stopped,cancellation
+My device stopped working,warranty
+Is there a warranty,warranty
+My payment was charged twice,payment
+I think my card was used wrongly,payment
+Where is order ORD-1001,order_status
+Track my fictional order,order_status
