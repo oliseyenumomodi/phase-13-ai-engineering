@@ -1,0 +1,17 @@
+{
+  "type": "function",
+  "name": "lookup_order",
+  "description": "Look up one fictional order status.",
+  "strict": true,
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["order_id"],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,}$"
+      }
+    }
+  }
+}
