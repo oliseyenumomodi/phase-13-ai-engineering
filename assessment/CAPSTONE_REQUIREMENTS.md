@@ -1,0 +1,25 @@
+# AI-Powered Customer Support Assistant Requirements
+
+- fictional data only;
+- supported and excluded scope;
+- non-AI baseline;
+- versioned knowledge base;
+- dataset card and leakage controls;
+- optional scikit-learn intent pipeline;
+- metric and error-analysis report;
+- model-provider abstraction;
+- model ID in configuration;
+- grounded retrieval and citations;
+- retrieved-text instruction isolation;
+- strict tool schema;
+- server-side tool validation;
+- sensitive-data detection and escalation;
+- unsupported-answer fallback;
+- provider timeout/incomplete fallback;
+- representative evaluation JSONL;
+- route and citation metrics;
+- red-team cases;
+- prompt, model and knowledge version logging;
+- AI system card;
+- rollback plan;
+- README, case study and oral defence.

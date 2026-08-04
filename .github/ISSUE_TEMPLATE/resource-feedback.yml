@@ -1,0 +1,21 @@
+name: Phase 13 resource feedback
+description: Report a correction or improvement.
+title: "[Resource feedback]: "
+labels: ["feedback"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module or project area
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Correction or improvement
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
