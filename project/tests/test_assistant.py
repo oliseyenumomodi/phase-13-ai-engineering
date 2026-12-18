@@ -59,6 +59,26 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(result.route, "escalate")
         self.assertIn("Do not send", result.answer)
 
+    def test_payment_detail_change_goes_to_human_before_order_lookup(self):
+        for question in (
+            "Can I change a card detail?",
+            "Can I update the payment method for order ORD-1001?",
+            "My card details need updating.",
+            "I'd like to replace my debit card.",
+            "Can I add another card to my account?",
+        ):
+            with self.subTest(question=question):
+                result = self.assistant.respond(question)
+                self.assertEqual(result.route, "escalate")
+                self.assertEqual(result.citations, ("KB-PAY-001",))
+                self.assertEqual(result.escalation_reason, "Card or payment method change.")
+                self.assertIn("Do not send full card details", result.answer)
+
+    def test_payment_policy_lookup_can_still_be_answered(self):
+        result = self.assistant.respond("What does the payment policy say?")
+        self.assertEqual(result.route, "answer")
+        self.assertEqual(result.citations[0], "KB-PAY-001")
+
     def test_uses_order_tool(self):
         result = self.assistant.respond("Where is order ORD-1001?")
         self.assertEqual(result.route, "tool")

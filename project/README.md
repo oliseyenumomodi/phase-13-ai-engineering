@@ -45,6 +45,7 @@ Expect `route: answer`, the 14-day returns policy, and `KB-RET-001` as the first
 | How long does standard delivery take? | `answer`: 3–5 business days, `KB-DEL-001` |
 | Where is fictional order ORD-1001? | `tool`: dispatched (the date is fixed demo data) |
 | My card was charged twice. | `escalate`: a person should handle it; no ticket is actually sent |
+| Can I change the card on my order? | `escalate`: a payment change must go to a person |
 | What is the weather in Kano? | `unsupported`: outside the approved FAQ |
 
 [Health check](http://127.0.0.1:8000/health) should report `MockProvider`. Stop with Ctrl+C. No key, live customer data, or internet API requests are needed after installation.
