@@ -6,11 +6,19 @@
 
 [![YouTube](https://img.shields.io/badge/YouTube-Oliseyenum%20Omodi-red?logo=youtube)](https://www.youtube.com/@oliseyenumomodi)
 [![Academy](https://img.shields.io/badge/Academy-Illumination%20Gate-blue)](https://github.com/oliseyenumomodi/illumination-gate-software-engineering-academy)
-[![Website](https://img.shields.io/badge/Website-oliseyenum.dev-purple)](https://oliseyenum.dev)
+[![Website](https://img.shields.io/badge/Website-oliseyenum.tech-purple)](https://oliseyenum.tech)
 
 This is a **self-paced learning repository**. Follow the modules in the recommended order, but study and practise according to your own schedule.
 
 The completed project is available on `main`. The `starter` branch provides a clean beginning.
+
+## Start here: Customer Support Assistant
+
+Build a support assistant, then test whether its answers are backed by the material it was given. Try a question covered by the examples and one that is not. For each answer, write down what evidence supports it and what a safe next step would be if the evidence is missing.
+
+- **Review the reference:** Open the [completed project on main](./project/) and the [assessment guide](./assessment/).
+- **Build it yourself:** Use [Getting Started](./GETTING_STARTED.md) and the `starter` branch to work through the labs.
+- **Focus on evaluation:** Use the [evaluation and release module](./modules/04-evaluation-safety-observability-and-release/README.md) to decide what you would check before putting the assistant in front of customers.
 
 ## What you will build
 
