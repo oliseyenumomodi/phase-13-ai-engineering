@@ -8,7 +8,7 @@
 [![Academy](https://img.shields.io/badge/Academy-Illumination%20Gate-blue)](https://github.com/oliseyenumomodi/illumination-gate-software-engineering-academy)
 [![Website](https://img.shields.io/badge/Website-oliseyenum.tech-purple)](https://oliseyenum.tech)
 
-**[Try it in your browser](https://oliseyenum-phase13-support-lab.oliseyenum-s-9260.chatgpt.site/)** — no sign-in, installation, or API key. Use fictional data only. Start with **Returns** to see the policy behind an answer, then try **Change card** to see a simulated human handoff. No ticket is sent.
+**[Try it in your browser](https://oliseyenumomodi.github.io/phase-13-ai-engineering/)** — no sign-in, installation, or API key. Use fictional data only. Start with **Returns** to see the policy behind an answer, then try **Change card** to see a simulated human handoff. No ticket is sent.
 
 This is a **self-paced learning repository**. Follow the modules in the recommended order, but study and practise according to your own schedule.
 
