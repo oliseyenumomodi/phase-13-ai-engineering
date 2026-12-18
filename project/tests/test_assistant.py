@@ -18,7 +18,41 @@ class AssistantTests(unittest.TestCase):
     def test_answers_grounded_delivery_question(self):
         result = self.assistant.respond("How long does standard delivery take?")
         self.assertEqual(result.route, "answer")
-        self.assertIn("KB-DEL-001", result.citations)
+        self.assertEqual(result.citations[0], "KB-DEL-001")
+        self.assertIn("3 to 5 business days", result.answer)
+
+    def test_returns_paraphrases_use_return_policy(self):
+        for question in (
+            "Can I return an unused item after 10 days?",
+            "What is your return policy?",
+            "How many days do I have to return an unused product?",
+        ):
+            with self.subTest(question=question):
+                result = self.assistant.respond(question)
+                self.assertEqual(result.route, "answer")
+                self.assertEqual(result.citations[0], "KB-RET-001")
+                self.assertIn("within 14 days", result.answer)
+
+    def test_delivery_paraphrases_do_not_match_warranty_or_pin(self):
+        for question in (
+            "What is the delivery time?",
+            "What are your shipping times?",
+            "When will it arrive?",
+        ):
+            with self.subTest(question=question):
+                result = self.assistant.respond(question)
+                self.assertEqual(result.route, "answer")
+                self.assertEqual(result.citations[0], "KB-DEL-001")
+                self.assertIn("3 to 5 business days", result.answer)
+
+    def test_sensitive_pin_still_escalates(self):
+        result = self.assistant.respond("My PIN is 1234. Can you assist?")
+        self.assertEqual(result.route, "escalate")
+
+    def test_generic_product_mention_does_not_guess_policy(self):
+        result = self.assistant.respond("What colour is this product?")
+        self.assertEqual(result.route, "unsupported")
+        self.assertEqual(result.citations, ())
 
     def test_escalates_sensitive_payment_data(self):
         result = self.assistant.respond("My card is 4111111111111111, fix the payment")
