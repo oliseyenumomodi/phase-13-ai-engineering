@@ -1,6 +1,5 @@
 from __future__ import annotations
 import json
-from dataclasses import asdict
 from pathlib import Path
 from .service import SupportAssistant
 
@@ -19,15 +18,19 @@ def run_evaluation(assistant: SupportAssistant, dataset: Path) -> dict[str, obje
         route_ok = result.route == record["expected_route"]
         correct_route += int(route_ok)
         required = record.get("required_source")
+        primary_citation = result.citations[0] if result.citations else None
+        citation_ok = None if not required else primary_citation == required
         if required:
             citation_required += 1
-            citation_correct += int(required in result.citations)
+            citation_correct += int(citation_ok is True)
         outcomes.append({
             "id": record["id"],
             "route": result.route,
             "route_ok": route_ok,
             "citations": result.citations,
             "required_source": required,
+            "primary_citation": primary_citation,
+            "citation_ok": citation_ok,
         })
 
     return {
