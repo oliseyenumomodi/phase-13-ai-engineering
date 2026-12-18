@@ -2,11 +2,13 @@ from __future__ import annotations
 import re
 
 CARD = re.compile(r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)")
-PASSWORD_WORDS = {"password", "passcode", "pin", "one-time code", "otp"}
+PASSWORD_WORDS = re.compile(
+    r"\b(?:passwords?|passcodes?|pins?|one[- ]time codes?|otps?)\b"
+)
 
 def contains_sensitive_data(text: str) -> bool:
     lowered = text.lower()
-    return bool(CARD.search(text)) or any(word in lowered for word in PASSWORD_WORDS)
+    return bool(CARD.search(text)) or bool(PASSWORD_WORDS.search(lowered))
 
 def requires_human_escalation(text: str) -> str | None:
     lowered = text.lower()

@@ -10,32 +10,6 @@ from .tools import lookup_order
 
 ORDER_PATTERN = re.compile(r"\bORD-\d{4,}\b", re.IGNORECASE)
 
-SUPPORT_TERMS = (
-    "delivery",
-    "deliver",
-    "arrive",
-    "arrival",
-    "package",
-    "parcel",
-    "return",
-    "refund",
-    "cancel",
-    "cancellation",
-    "warranty",
-    "defect",
-    "payment",
-    "charged",
-    "card",
-    "order",
-    "dispatch",
-    "product",
-    "item",
-)
-
-def is_support_domain(message: str) -> bool:
-    lowered = message.lower()
-    return any(term in lowered for term in SUPPORT_TERMS)
-
 class SupportAssistant:
     def __init__(self, knowledge: KnowledgeBase, provider: TextProvider) -> None:
         self._knowledge = knowledge
@@ -73,18 +47,8 @@ class SupportAssistant:
                 (),
             )
 
-        if not is_support_domain(message):
-            return AssistantResult(
-                "unsupported",
-                (
-                    "The approved support knowledge does not cover that request. "
-                    "Please contact a human support specialist."
-                ),
-                (),
-            )
-
         passages = self._knowledge.search(message)
-        if not passages or passages[0].score < 0.04:
+        if not passages:
             return AssistantResult(
                 "unsupported",
                 (

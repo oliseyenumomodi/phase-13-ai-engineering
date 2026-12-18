@@ -5,9 +5,22 @@ from pathlib import Path
 from .models import Passage
 
 TOKEN = re.compile(r"[a-z0-9]+")
+# The small teaching FAQ has known topics. Normalise ordinary wording rather
+# than treating shared filler words as evidence of a policy match.
+ALIASES = {
+    "returns": "return", "returned": "return", "returning": "return",
+    "deliver": "delivery", "delivers": "delivery", "delivered": "delivery",
+    "shipping": "delivery", "shipment": "delivery",
+    "arrive": "delivery", "arrives": "delivery", "arrival": "delivery",
+    "cancels": "cancel", "cancelled": "cancel", "canceled": "cancel",
+    "cancelling": "cancel", "canceling": "cancel", "cancellation": "cancel",
+    "warranties": "warranty", "payments": "payment",
+}
+GENERIC_TITLE_TERMS = {"time", "times", "issue", "issues"}
 
 def tokens(text: str) -> set[str]:
-    return set(TOKEN.findall(text.lower()))
+    return {ALIASES.get(word, word) for word in TOKEN.findall(text.lower())}
+
 
 class KnowledgeBase:
     def __init__(self, passages: list[dict[str, str]]) -> None:
@@ -24,8 +37,13 @@ class KnowledgeBase:
         query_tokens = tokens(query)
         ranked: list[Passage] = []
         for item in self._passages:
-            text_tokens = tokens(f"{item['title']} {item['text']}")
-            union = query_tokens | text_tokens
-            score = 0.0 if not union else len(query_tokens & text_tokens) / len(union)
+            title_terms = tokens(item["title"]) - GENERIC_TITLE_TERMS
+            topic_match = query_tokens & title_terms
+            if not topic_match:
+                continue
+
+            text_tokens = title_terms | tokens(item["text"])
+            overlap = len(query_tokens & text_tokens) / len(query_tokens | text_tokens)
+            score = 0.7 * len(topic_match) / len(title_terms) + 0.3 * overlap
             ranked.append(Passage(item["id"], item["title"], item["text"], score))
-        return [item for item in sorted(ranked, key=lambda p: p.score, reverse=True)[:limit] if item.score > 0]
+        return sorted(ranked, key=lambda passage: passage.score, reverse=True)[:limit]
